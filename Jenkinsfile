@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage("Prepare") {
             steps {
-                sh "cp /home/azureuser/configfiles/dev_configfiles/echopulse/docker-compose.yml docker-compose.yml"
+                bat "cp /home/azureuser/configfiles/dev_configfiles/echopulse/docker-compose.yml docker-compose.yml"
             }
         }
 
@@ -15,7 +15,7 @@ pipeline {
                     usernameVariable: 'GHCR_USER',
                     passwordVariable: 'GHCR_TOKEN'
                 )]) {
-                    sh '''
+                    bat '''
                         set +x
                         echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
 
